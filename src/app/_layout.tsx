@@ -1,5 +1,21 @@
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
+import { colors } from '@/colors';
+import { PlantsProvider } from '@/context/PlantsContext';
 
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <PlantsProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.green },
+          headerTintColor: '#ffffff',
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: 'My plants' }} />
+        <Stack.Screen name="add" options={{ title: 'Add a plant', presentation: 'modal' }} />
+        <Stack.Screen name="plant/[id]" options={{ title: 'Plant' }} />
+      </Stack>
+    </PlantsProvider>
+  );
 }
