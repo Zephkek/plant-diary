@@ -1,6 +1,7 @@
+import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors } from '@/colors';
 import Stepper from '@/components/Stepper';
 import { usePlants } from '@/context/PlantsContext';
@@ -12,8 +13,34 @@ export default function AddScreen() {
   const [place, setPlace] = useState('');
   const [everyDays, setEveryDays] = useState(7);
   const [daysAgo, setDaysAgo] = useState(0);
+  const [photoUri, setPhotoUri] = useState<string | undefined>();
   const [error, setError] = useState('');
   const [openedAt] = useState(Date.now());
+
+  async function takePhoto() {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) {
+      setError('Camera access was refused. You can still choose a photo from the gallery.');
+      return;
+    }
+    const result = await ImagePicker.launchCameraAsync({ allowsEditing: true, quality: 0.5 });
+    if (!result.canceled) {
+      setPhotoUri(result.assets[0].uri);
+      setError('');
+    }
+  }
+
+  async function pickPhoto() {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 0.5,
+    });
+    if (!result.canceled) {
+      setPhotoUri(result.assets[0].uri);
+      setError('');
+    }
+  }
 
   function save() {
     if (name.trim() === '') {
@@ -29,12 +56,22 @@ export default function AddScreen() {
       place: place.trim(),
       everyDays,
       lastWatered: openedAt - daysAgo * DAY,
+      photoUri,
     });
     router.back();
   }
 
   return (
     <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+      {photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />}
+      <View style={styles.row}>
+        <Pressable style={styles.secondary} onPress={takePhoto}>
+          <Text style={styles.secondaryText}>📷 Take photo</Text>
+        </Pressable>
+        <Pressable style={styles.secondary} onPress={pickPhoto}>
+          <Text style={styles.secondaryText}>🖼️ Choose photo</Text>
+        </Pressable>
+      </View>
       <TextInput
         style={styles.input}
         placeholder="Name (for example Basil)"
@@ -64,6 +101,28 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingBottom: 40,
     gap: 12,
+  },
+  photo: {
+    width: '100%',
+    height: 220,
+    borderRadius: 16,
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  secondary: {
+    flex: 1,
+    alignItems: 'center',
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.green,
+    backgroundColor: colors.card,
+  },
+  secondaryText: {
+    fontWeight: '600',
+    color: colors.green,
   },
   input: {
     padding: 14,
