@@ -1,5 +1,15 @@
-import { Link, Stack, useLocalSearchParams } from 'expo-router';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Link, router, Stack, useLocalSearchParams } from 'expo-router';
+import {
+  Alert,
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { colors } from '@/colors';
 import WaterBar from '@/components/WaterBar';
 import { usePlants } from '@/context/PlantsContext';
@@ -7,7 +17,7 @@ import { needsWater, nextWatering, waterLevel, waterText } from '@/utils/water';
 
 export default function PlantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { plants, loaded, waterPlant } = usePlants();
+  const { plants, loaded, waterPlant, removePlant } = usePlants();
   const plant = plants.find((candidate) => candidate.id === id);
 
   if (!plant) {
@@ -22,6 +32,25 @@ export default function PlantScreen() {
       </View>
     );
   }
+
+  const confirmRemove = () => {
+    const doRemove = () => {
+      removePlant(plant.id);
+      router.back();
+    };
+    if (Platform.OS === 'web') {
+      if (window.confirm(`Remove "${plant.name}"?`)) doRemove();
+      return;
+    }
+    Alert.alert('Remove this plant?', plant.name, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: doRemove },
+    ]);
+  };
+
+  const sharePlant = () => {
+    Share.share({ message: `My plant ${plant.name} (${plant.place}): ${waterText(plant)}` });
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
@@ -49,6 +78,12 @@ export default function PlantScreen() {
       </View>
       <Pressable style={styles.button} onPress={() => waterPlant(plant.id)}>
         <Text style={styles.buttonText}>💧 Watered today</Text>
+      </Pressable>
+      <Pressable style={styles.secondary} onPress={sharePlant}>
+        <Text style={styles.secondaryText}>Share</Text>
+      </Pressable>
+      <Pressable style={styles.danger} onPress={confirmRemove}>
+        <Text style={styles.dangerText}>Remove</Text>
       </Pressable>
     </ScrollView>
   );
@@ -132,6 +167,28 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontWeight: '600',
     fontSize: 16,
+  },
+  secondary: {
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.green,
+    alignItems: 'center',
+    backgroundColor: colors.card,
+  },
+  secondaryText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.green,
+  },
+  danger: {
+    padding: 14,
+    alignItems: 'center',
+  },
+  dangerText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: colors.danger,
   },
   link: {
     fontSize: 16,
