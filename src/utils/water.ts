@@ -11,13 +11,15 @@ export function nextWatering(plant: Plant) {
 }
 
 export function waterLevel(plant: Plant) {
+  if (needsWater(plant)) return 0;
   const timeLeft = nextWatering(plant) - Date.now();
-  const level = (timeLeft / (plant.everyDays * DAY)) * 100;
-  return Math.max(0, Math.round(level));
+  return Math.round((timeLeft / (plant.everyDays * DAY)) * 100);
 }
 
 export function waterText(plant: Plant) {
   if (needsWater(plant)) return 'Needs water';
-  const days = Math.ceil((nextWatering(plant) - Date.now()) / DAY);
-  return days === 1 ? 'Water in 1 day' : `Water in ${days} days`;
+  const timeLeft = nextWatering(plant) - Date.now();
+  const days = Math.ceil(timeLeft / DAY);
+  if (days === 1) return 'Water in 1 day';
+  return `Water in ${days} days`;
 }
