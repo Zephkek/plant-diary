@@ -5,6 +5,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 
 import { colors } from '@/colors';
 import Stepper from '@/components/Stepper';
 import { usePlants } from '@/context/PlantsContext';
+import { keepPhoto } from '@/utils/photos';
 import { DAY } from '@/utils/water';
 
 export default function AddScreen() {
@@ -52,11 +53,12 @@ export default function AddScreen() {
       return;
     }
     addPlant({
+      id: Date.now().toString(),
       name: name.trim(),
       place: place.trim(),
       everyDays,
       lastWatered: openedAt - daysAgo * DAY,
-      photoUri,
+      photoUri: keepPhoto(photoUri),
     });
     router.back();
   }

@@ -1,16 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { Plant } from '@/types';
-import { keepPhoto } from '@/utils/photos';
 
 const STORAGE_KEY = 'plant-diary/plants';
-
-type NewPlant = Omit<Plant, 'id'>;
 
 type PlantsContextValue = {
   plants: Plant[];
   loaded: boolean;
-  addPlant: (data: NewPlant) => void;
+  addPlant: (plant: Plant) => void;
   waterPlant: (id: string) => void;
   removePlant: (id: string) => void;
 };
@@ -22,32 +19,32 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY).then((json) => {
-      setPlants(json ? JSON.parse(json) : []);
+    AsyncStorage.getItem(STORAGE_KEY).then((text) => {
+      if (text) setPlants(JSON.parse(text));
       setLoaded(true);
     });
   }, []);
 
-  useEffect(() => {
-    if (loaded) {
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
-    }
-  }, [plants, loaded]);
+  function savePlants(newList: Plant[]) {
+    setPlants(newList);
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
+  }
 
-  async function addPlant(data: NewPlant) {
-    const photoUri = data.photoUri && (await keepPhoto(data.photoUri));
-    const newPlant: Plant = { ...data, id: Date.now().toString(), photoUri };
-    setPlants((current) => [newPlant, ...current]);
+  function addPlant(plant: Plant) {
+    savePlants([plant, ...plants]);
   }
 
   function waterPlant(id: string) {
-    setPlants((current) =>
-      current.map((plant) => (plant.id === id ? { ...plant, lastWatered: Date.now() } : plant)),
-    );
+    const newList = plants.map((plant) => {
+      if (plant.id === id) return { ...plant, lastWatered: Date.now() };
+      return plant;
+    });
+    savePlants(newList);
   }
 
   function removePlant(id: string) {
-    setPlants((current) => current.filter((plant) => plant.id !== id));
+    const newList = plants.filter((plant) => plant.id !== id);
+    savePlants(newList);
   }
 
   return (
