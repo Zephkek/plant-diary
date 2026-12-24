@@ -12,3 +12,8 @@ export function keepPhoto(uri?: string) {
     return uri;
   }
 }
+
+export function photoSource(uri?: string) {
+  if (uri) return { uri };
+  return require('@/assets/images/no-photo.png');
+}

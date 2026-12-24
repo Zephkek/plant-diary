@@ -23,3 +23,7 @@ export function waterText(plant: Plant) {
   if (days === 1) return 'Water in 1 day';
   return `Water in ${days} days`;
 }
+
+export function dateText(time: number) {
+  return new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
