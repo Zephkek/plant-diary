@@ -1,15 +1,15 @@
 import { Stack } from 'expo-router';
-import { colors } from '@/colors';
 import { PlantsProvider } from '@/context/PlantsContext';
+import { colors } from '@/styles';
 
 export default function RootLayout() {
   return (
     <PlantsProvider>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: colors.green },
-          headerTintColor: '#ffffff',
-          contentStyle: { backgroundColor: colors.background },
+          headerShadowVisible: false,
+          headerTintColor: colors.ink,
+          contentStyle: { backgroundColor: 'white' },
         }}
       >
         <Stack.Screen name="index" options={{ title: 'My plants' }} />
