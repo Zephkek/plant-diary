@@ -8,7 +8,7 @@ Made with Expo (SDK 57), React Native and TypeScript for the Mobile Development 
 
 | My plants | Add a plant | Plant page | Watering a plant |
 | --- | --- | --- | --- |
-| <img src="docs/my-plants.png" width="200"> | <img src="docs/add-a-plant.png" width="200"> | <img src="docs/plant-page.png" width="200"> | <img src="docs/watering.gif" width="200"> |
+| <img src="docs/my-plants.png" width="200"> | <img src="docs/add-a-plant.png" width="200"> | <img src="docs/plant-page.png" width="200"> | <img src="docs/watering.webp" width="200"> |
 
 The screenshots come from the browser version, with drawn plants in place of photos.
 
