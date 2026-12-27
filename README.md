@@ -6,9 +6,20 @@ Made with Expo (SDK 57), React Native and TypeScript for the Mobile Development 
 
 ## Screenshots
 
-| My plants | Add a plant | Plant page | Watering a plant |
-| --- | --- | --- | --- |
-| <img src="docs/my-plants.png" width="200"> | <img src="docs/add-a-plant.png" width="200"> | <img src="docs/plant-page.png" width="200"> | <img src="docs/watering.webp" width="200"> |
+<table>
+  <tr>
+    <th width="25%">My plants</th>
+    <th width="25%">Add a plant</th>
+    <th width="25%">Plant page</th>
+    <th width="25%">Water a plant</th>
+  </tr>
+  <tr>
+    <td><img src="docs/my-plants.png" width="200"></td>
+    <td><img src="docs/add-a-plant.png" width="200"></td>
+    <td><img src="docs/plant-page.png" width="200"></td>
+    <td><img src="docs/watering.webp" width="200"></td>
+  </tr>
+</table>
 
 The screenshots come from the browser version, with drawn plants in place of photos.
 
