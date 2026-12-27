@@ -17,7 +17,7 @@ export default function HomeScreen() {
   const sorted = [...plants].sort((a, b) => nextWatering(a) - nextWatering(b));
   const thirsty = plants.filter((plant) => needsWater(plant)).length;
 
-  let headline = 'All your plants are watered';
+  let headline = 'All plants are watered';
   if (thirsty === 1) headline = '1 plant needs water';
   if (thirsty > 1) headline = `${thirsty} plants need water`;
   if (plants.length === 0) headline = 'No plants yet';
