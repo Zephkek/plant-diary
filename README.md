@@ -1,14 +1,14 @@
 # Plant Diary
 
-Plant Diary is a mobile app for people who forget to water their plants. It keeps the photo of each plant, its place and the date of its last watering, and shows which ones need water.
+Plant Diary is a mobile app for people who forget to water their plants. Each plant has a water tank that goes down day after day. When it is empty the plant needs water, and one press fills it up again.
 
 Made with Expo (SDK 57), React Native and TypeScript for the Mobile Development module at EPI Digital School.
 
 ## Screenshots
 
-| My plants | Add a plant | Plant page |
-| --- | --- | --- |
-| <img src="docs/my-plants.jpg" width="240"> | <img src="docs/add-a-plant.jpg" width="240"> | <img src="docs/plant-page.jpg" width="240"> |
+| My plants | Add a plant | Plant page | Watering a plant |
+| --- | --- | --- | --- |
+| <img src="docs/my-plants.png" width="200"> | <img src="docs/add-a-plant.png" width="200"> | <img src="docs/plant-page.png" width="200"> | <img src="docs/watering.gif" width="200"> |
 
 The screenshots come from the browser version, with drawn plants in place of photos.
 
@@ -18,9 +18,8 @@ Coming soon.
 
 ## Features
 
-- List of the plants with their photo, name and place
+- List of the plants with their photo, name, place and water level
 - "Needs water" on the plants that are due, and those plants come first
-- A water bar that goes down until the next watering
 - Add a plant with a photo from the camera or the gallery
 - The form refuses an empty name or an empty place and says why
 - If the camera is refused, a message is shown and the app keeps working
@@ -45,11 +44,13 @@ Then scan the QR code with your phone, or press `a` for the Android emulator or 
 
 | File | Role |
 | --- | --- |
+| `src/context/PlantsContext.tsx` | The shared list: load, save, add, water, remove |
 | `src/app/index.tsx` | My plants, the home screen |
 | `src/app/add.tsx` | Add a plant |
 | `src/app/plant/[id].tsx` | The page of one plant |
 | `src/app/_layout.tsx` | Declares the three screens |
-| `src/context/PlantsContext.tsx` | The shared list: add, water, remove, load and save |
-| `src/components/` | `PlantCard`, `WaterBar` and `Stepper` |
+| `src/components/WaterTank.tsx` | The water that goes up and down |
+| `src/components/` | Also `PlantCard`, `Stepper` and `Button` |
 | `src/utils/water.ts` | Watering calculations |
 | `src/utils/photos.ts` | Copies a photo into the app's own folder |
+| `src/styles.ts` | All the colours and styles |
