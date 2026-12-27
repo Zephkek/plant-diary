@@ -14,7 +14,9 @@ The screenshots come from the browser version, with drawn plants in place of pho
 
 ## Video
 
-Coming soon.
+[![Plant Diary video](docs/teaser.gif)](docs/demo.mp4)
+
+[Watch the full video](docs/demo.mp4) (2 minutes, with sound). It was recorded with the browser version of the app, and the camera refusal in it is simulated.
 
 ## Features
 
