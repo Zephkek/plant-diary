@@ -43,8 +43,6 @@ export default function PlantScreen() {
         <Detail label="Next watering" value={dateText(nextWatering(plant))} />
       </View>
 
-      <Button title="Watered today" color={colors.blue} filled onPress={() => waterPlant(plant.id)} />
-
       {asking ? (
         <View style={styles.warning}>
           <Text style={styles.warningText}>Remove {plant.name} from your diary?</Text>
@@ -54,10 +52,18 @@ export default function PlantScreen() {
           </View>
         </View>
       ) : (
-        <View style={styles.row}>
-          <Button title="Share" color={colors.green} onPress={share} />
-          <Button title="Remove" color={colors.red} onPress={() => setAsking(true)} />
-        </View>
+        <>
+          <Button
+            title="Watered today"
+            color={colors.blue}
+            filled
+            onPress={() => waterPlant(plant.id)}
+          />
+          <View style={styles.row}>
+            <Button title="Share" color={colors.green} onPress={share} />
+            <Button title="Remove" color={colors.red} onPress={() => setAsking(true)} />
+          </View>
+        </>
       )}
     </ScrollView>
   );

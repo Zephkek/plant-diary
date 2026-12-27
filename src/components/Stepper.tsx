@@ -13,9 +13,7 @@ export default function Stepper({ label, unit, value, min, onChange }: Props) {
   return (
     <View style={styles.stepper}>
       <Text style={styles.stepperText}>{label}</Text>
-      <Text style={styles.stepperValue}>{value}</Text>
-      <Text style={styles.stepperText}>{unit}</Text>
-      <View style={styles.stepperButtons}>
+      <View style={styles.stepperRow}>
         <TouchableOpacity
           style={[styles.stepperButton, value === min && styles.disabled]}
           onPress={() => onChange(value - 1)}
@@ -23,10 +21,12 @@ export default function Stepper({ label, unit, value, min, onChange }: Props) {
         >
           <Text style={styles.stepperSign}>−</Text>
         </TouchableOpacity>
+        <Text style={styles.stepperValue}>{value}</Text>
         <TouchableOpacity style={styles.stepperButton} onPress={() => onChange(value + 1)}>
           <Text style={styles.stepperSign}>+</Text>
         </TouchableOpacity>
       </View>
+      <Text style={styles.stepperText}>{unit}</Text>
     </View>
   );
 }

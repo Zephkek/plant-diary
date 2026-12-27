@@ -25,12 +25,13 @@ export const styles = StyleSheet.create({
     gap: 12,
   },
   page: {
+    flexGrow: 1,
     width: '100%',
     maxWidth: 560,
     alignSelf: 'center',
     paddingHorizontal: 16,
     paddingTop: 4,
-    paddingBottom: 40,
+    paddingBottom: 24,
     gap: 14,
   },
   row: {
@@ -73,13 +74,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.soft,
   },
   hero: {
-    height: 440,
+    height: 300,
+    flexGrow: 1,
     borderRadius: 30,
     overflow: 'hidden',
   },
   heroPhoto: {
+    flex: 1.5,
     width: '100%',
-    height: 258,
     backgroundColor: colors.soft,
   },
 
@@ -178,7 +180,9 @@ export const styles = StyleSheet.create({
 
   formPhoto: {
     width: '100%',
-    height: 190,
+    height: 110,
+    maxHeight: 190,
+    flexGrow: 1,
     borderRadius: 26,
   },
   input: {
@@ -195,24 +199,26 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.soft,
   },
-  stepperValue: {
-    fontSize: 44,
-    fontWeight: '800',
-    color: colors.ink,
-  },
   stepperText: {
     fontSize: 15,
     color: colors.grey,
   },
-  stepperButtons: {
+  stepperRow: {
     flexDirection: 'row',
-    gap: 16,
-    marginTop: 12,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginVertical: 6,
+  },
+  stepperValue: {
+    fontSize: 34,
+    fontWeight: '800',
+    color: colors.ink,
   },
   stepperButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'white',
