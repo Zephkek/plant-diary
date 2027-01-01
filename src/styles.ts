@@ -15,6 +15,9 @@ export const colors = {
 };
 
 export const styles = StyleSheet.create({
+  fill: {
+    flex: 1,
+  },
   screen: {
     flex: 1,
     width: '100%',

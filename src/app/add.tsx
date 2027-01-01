@@ -1,7 +1,8 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
-import { Image, ScrollView, Text, TextInput, View } from 'react-native';
+import { Image, KeyboardAvoidingView, ScrollView, Text, TextInput, View } from 'react-native';
 import Button from '@/components/Button';
 import Stepper from '@/components/Stepper';
 import { usePlants } from '@/context/PlantsContext';
@@ -11,6 +12,7 @@ import { DAY } from '@/utils/water';
 
 export default function AddScreen() {
   const { addPlant } = usePlants();
+  const headerHeight = useHeaderHeight();
   const [name, setName] = useState('');
   const [place, setPlace] = useState('');
   const [everyDays, setEveryDays] = useState(7);
@@ -53,51 +55,57 @@ export default function AddScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
-      <Image source={photoSource(photoUri)} style={styles.formPhoto} />
-      <View style={styles.row}>
-        <Button title="Take photo" color={colors.green} onPress={takePhoto} />
-        <Button title="Choose photo" color={colors.green} onPress={choosePhoto} />
-      </View>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Name, for example Basil"
-        placeholderTextColor={colors.grey}
-        value={name}
-        onChangeText={setName}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Place, for example Bedroom window"
-        placeholderTextColor={colors.grey}
-        value={place}
-        onChangeText={setPlace}
-      />
-
-      <View style={styles.row}>
-        <Stepper
-          label="Water every"
-          unit={everyDays === 1 ? 'day' : 'days'}
-          value={everyDays}
-          min={1}
-          onChange={setEveryDays}
-        />
-        <Stepper
-          label="Last watered"
-          unit={daysAgo === 1 ? 'day ago' : 'days ago'}
-          value={daysAgo}
-          min={0}
-          onChange={setDaysAgo}
-        />
-      </View>
-
-      {error !== '' && (
-        <View style={styles.warning}>
-          <Text style={styles.warningText}>{error}</Text>
+    <KeyboardAvoidingView
+      style={styles.fill}
+      behavior="padding"
+      keyboardVerticalOffset={headerHeight}
+    >
+      <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+        <Image source={photoSource(photoUri)} style={styles.formPhoto} />
+        <View style={styles.row}>
+          <Button title="Take photo" color={colors.green} onPress={takePhoto} />
+          <Button title="Choose photo" color={colors.green} onPress={choosePhoto} />
         </View>
-      )}
-      <Button title="Save" color={colors.green} filled onPress={save} />
-    </ScrollView>
+
+        <TextInput
+          style={styles.input}
+          placeholder="Name, for example Basil"
+          placeholderTextColor={colors.grey}
+          value={name}
+          onChangeText={setName}
+        />
+        <TextInput
+          style={styles.input}
+          placeholder="Place, for example Bedroom window"
+          placeholderTextColor={colors.grey}
+          value={place}
+          onChangeText={setPlace}
+        />
+
+        <View style={styles.row}>
+          <Stepper
+            label="Water every"
+            unit={everyDays === 1 ? 'day' : 'days'}
+            value={everyDays}
+            min={1}
+            onChange={setEveryDays}
+          />
+          <Stepper
+            label="Last watered"
+            unit={daysAgo === 1 ? 'day ago' : 'days ago'}
+            value={daysAgo}
+            min={0}
+            onChange={setDaysAgo}
+          />
+        </View>
+
+        {error !== '' && (
+          <View style={styles.warning}>
+            <Text style={styles.warningText}>{error}</Text>
+          </View>
+        )}
+        <Button title="Save" color={colors.green} filled onPress={save} />
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

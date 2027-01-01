@@ -1,8 +1,11 @@
 import { Stack } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlantsProvider } from '@/context/PlantsContext';
 import { colors } from '@/styles';
 
 export default function RootLayout() {
+  const insets = useSafeAreaInsets();
+
   return (
     <PlantsProvider>
       <Stack
@@ -10,7 +13,7 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: 'white' },
           headerShadowVisible: false,
           headerTintColor: colors.ink,
-          contentStyle: { backgroundColor: 'white' },
+          contentStyle: { backgroundColor: 'white', paddingBottom: insets.bottom },
         }}
       >
         <Stack.Screen name="index" options={{ title: 'My plants' }} />

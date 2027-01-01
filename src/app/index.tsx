@@ -1,6 +1,5 @@
 import { router } from 'expo-router';
-import { FlatList, Image, Text } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { FlatList, Image, Text, View } from 'react-native';
 import Button from '@/components/Button';
 import PlantCard from '@/components/PlantCard';
 import { usePlants } from '@/context/PlantsContext';
@@ -23,7 +22,7 @@ export default function HomeScreen() {
   if (plants.length === 0) headline = 'No plants yet';
 
   return (
-    <SafeAreaView style={styles.screen} edges={['bottom']}>
+    <View style={styles.screen}>
       <FlatList
         data={sorted}
         keyExtractor={(plant) => plant.id}
@@ -33,7 +32,7 @@ export default function HomeScreen() {
         contentContainerStyle={styles.list}
       />
       <Button title="Add a plant" color={colors.green} filled onPress={() => router.push('/add')} />
-    </SafeAreaView>
+    </View>
   );
 }
 
