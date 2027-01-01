@@ -7,6 +7,7 @@ export default function RootLayout() {
     <PlantsProvider>
       <Stack
         screenOptions={{
+          headerStyle: { backgroundColor: 'white' },
           headerShadowVisible: false,
           headerTintColor: colors.ink,
           contentStyle: { backgroundColor: 'white' },

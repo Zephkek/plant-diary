@@ -2,7 +2,7 @@
 
 Plant Diary is a mobile app for people who forget to water their plants. Each plant has a water tank that goes down day after day. When it is empty the plant needs water, and one press fills it up again.
 
-Made with Expo (SDK 57), React Native and TypeScript for the Mobile Development module at EPI Digital School.
+Made with Expo (SDK 58), React Native and TypeScript for the Mobile Development module at EPI Digital School.
 
 ## Screenshots
 
