@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { Plant } from '@/types';
+import { planReminders } from '@/utils/reminders';
 
 const STORAGE_KEY = 'plant-diary/plants';
 
@@ -28,6 +29,7 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
   function savePlants(newList: Plant[]) {
     setPlants(newList);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newList));
+    planReminders(newList);
   }
 
   function addPlant(plant: Plant) {

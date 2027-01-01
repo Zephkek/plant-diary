@@ -36,6 +36,7 @@ https://github.com/user-attachments/assets/b99bbd1c-b035-4bd6-a009-d8a961ceb44f
 - The form refuses an empty name or an empty place and says why
 - If the camera is refused, a message is shown and the app keeps working
 - Plant page with all the details, Watered today, Share and Remove (with a confirmation)
+- The phone sends a notification when a plant needs water
 - The plants are saved on the phone and are still there after closing the app
 - A message when there are no plants yet
 
@@ -50,7 +51,7 @@ npm install
 npx expo start
 ```
 
-Then scan the QR code with your phone, or press `a` for the Android emulator or `w` for the browser. Use a phone or the emulator to test the camera, the browser does not keep the photos after a reload.
+Then scan the QR code with your phone, or press `a` for the Android emulator or `w` for the browser. Use a phone or the emulator to test the camera and the notifications. The browser has no notifications and does not keep the photos after a reload.
 
 ## Code
 
@@ -64,5 +65,6 @@ Then scan the QR code with your phone, or press `a` for the Android emulator or 
 | `src/components/WaterTank.tsx` | The water that goes up and down |
 | `src/components/` | Also `PlantCard`, `Stepper` and `Button` |
 | `src/utils/water.ts` | Watering calculations |
+| `src/utils/reminders.ts` | Plans one notification per plant |
 | `src/utils/photos.ts` | Copies a photo into the app's own folder |
 | `src/styles.ts` | All the colours and styles |
